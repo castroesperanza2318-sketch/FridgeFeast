@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b55">
+  <title>FridgeFeast | Mi heladera</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#" onclick="mostrarSeccion('inicio'); return false;">
+      <span class="logo-icon">🥑</span>
+      <span>Fridge<span class="logo-light">Feast</span></span>
+    </a>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-seccion="inicio" onclick="mostrarSeccion('inicio')">Inicio</button>
+      <button class="nav-btn" data-seccion="heladera" onclick="mostrarSeccion('heladera')">Mi heladera</button>
+      <button class="nav-btn" data-seccion="recetas" onclick="mostrarSeccion('recetas')">Recetas</button>
+      <button class="nav-btn" data-seccion="consejos" onclick="mostrarSeccion('consejos')">Consejos</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section id="inicio" class="seccion activa">
+      <div class="hero">
+        <div class="hero-texto">
+          <span class="etiqueta">COCINA INTELIGENTE · DESPERDICIO CERO</span>
+          <h1>¡Hola! ¿Qué hay en tu <span>heladera?</span></h1>
+          <p>Organizá tus alimentos, controlá sus vencimientos y descubrí nuevas recetas con lo que ya tenés.</p>
+          <button class="btn-principal" onclick="mostrarSeccion('heladera')">Entrar a mi heladera →</button>
+        </div>
+        <div class="hero-imagen">🥬🥕🍅</div>
+      </div>
+
+      <div class="resumen">
+        <article class="resumen-card">
+          <span>🧺</span>
+          <div><strong id="totalInicio">0</strong><p>Alimentos registrados</p></div>
+        </article>
+        <article class="resumen-card alerta-card">
+          <span>⏰</span>
+          <div><strong id="porVencerInicio">0</strong><p>Por vencer pronto</p></div>
+        </article>
+        <article class="resumen-card">
+          <span>🍽️</span>
+          <div><strong id="recetasInicio">0</strong><p>Recetas disponibles</p></div>
+        </article>
+      </div>
+
+      <div class="seccion-titulo">
+        <div><span class="etiqueta">TU ORGANIZACIÓN</span><h2>Accesos rápidos</h2></div>
+      </div>
+      <div class="accesos">
+        <button class="acceso" onclick="mostrarSeccion('heladera')">
+          <span>🧊</span><strong>Mi heladera</strong><small>Administrá tus alimentos</small>
+        </button>
+        <button class="acceso" onclick="mostrarSeccion('recetas')">
+          <span>👩‍🍳</span><strong>Recetas</strong><small>Ideas para cocinar</small>
+        </button>
+        <button class="acceso" onclick="mostrarSeccion('consejos')">
+          <span>🌱</span><strong>Consejos</strong><small>Reducí el desperdicio</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="heladera" class="seccion">
+      <div class="seccion-titulo">
+        <div><span class="etiqueta">ORGANIZÁ TUS PRODUCTOS</span><h1>🧊 Mi heladera</h1></div>
+        <span class="contador" id="contadorAlimentos">0 alimentos</span>
+      </div>
+
+      <div class="panel">
+        <h2>Agregar un alimento</h2>
+        <p class="texto-secundario">Completá los datos para registrar un producto.</p>
+
+        <form id="formAlimento">
+          <div class="form-grid">
+            <label>Nombre del alimento
+              <input type="text" id="nombre" placeholder="Ej: Leche, tomate..." required maxlength="60">
+            </label>
+
+            <label>Categoría
+              <select id="categoria" required>
+                <option value="">Elegí una categoría</option>
+                <option value="Frutas">Frutas</option>
+                <option value="Verduras">Verduras</option>
+                <option value="Lácteos">Lácteos</option>
+                <option value="Carnes">Carnes</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Almacén">Almacén</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </label>
+
+            <label>Cantidad
+              <input type="number" id="cantidad" min="1" max="999" value="1" required>
+            </label>
+
+            <label>Fecha de vencimiento
+              <input type="date" id="vencimiento" required>
+            </label>
+          </div>
+          <button type="submit" class="btn-principal">＋ Registrar alimento</button>
+          <p id="mensajeFormulario" class="mensaje" role="status"></p>
+        </form>
+      </div>
+
+      <div class="lista-cabecera">
+        <h2>Mis alimentos</h2>
+        <div class="filtros">
+          <input type="search" id="buscador" placeholder="Buscar alimento...">
+          <select id="filtroCategoria">
+            <option value="">Todas las categorías</option>
+            <option>Frutas</option><option>Verduras</option><option>Lácteos</option>
+            <option>Carnes</option><option>Bebidas</option><option>Almacén</option><option>Otros</option>
+          </select>
+          <select id="filtroEstado">
+            <option value="">Todos los estados</option>
+            <option value="bien">Vigentes</option>
+            <option value="pronto">Por vencer</option>
+            <option value="vencido">Vencidos</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listaAlimentos" class="alimentos-grid">
+        <p class="vacio">Todavía no registraste alimentos.</p>
+      </div>
+    </section>
+
+    <section id="recetas" class="seccion">
+      <div class="seccion-titulo">
+        <div><span class="etiqueta">IDEAS PARA APROVECHAR</span><h1>🍲 Recetas</h1></div>
+      </div>
+      <p class="texto-secundario">Algunas ideas sencillas para preparar en casa.</p>
+      <div class="recetas-grid">
+        <article class="receta-card"><div class="receta-img">🥗</div><div class="receta-info"><h3>Ensalada fresca</h3><p>Tomate, lechuga, zanahoria y huevo.</p><span>Fácil · 15 minutos</span></div></article>
+        <article class="receta-card"><div class="receta-img">🍳</div><div class="receta-info"><h3>Tortilla de verduras</h3><p>Huevo, papa, cebolla y verduras disponibles.</p><span>Fácil · 25 minutos</span></div></article>
+        <article class="receta-card"><div class="receta-img">🥪</div><div class="receta-info"><h3>Sándwich completo</h3><p>Pan, queso, tomate y los ingredientes que tengas.</p><span>Fácil · 10 minutos</span></div></article>
+        <article class="receta-card"><div class="receta-img">🍝</div><div class="receta-info"><h3>Fideos con verduras</h3><p>Fideos, zanahoria, tomate y cebolla.</p><span>Fácil · 20 minutos</span></div></article>
+      </div>
+      <p class="nota">Las recetas son sugerencias generales. Revisá siempre que los alimentos estén en buen estado antes de utilizarlos.</p>
+    </section>
+
+    <section id="consejos" class="seccion">
+      <div class="seccion-titulo">
+        <div><span class="etiqueta">PEQUEÑOS CAMBIOS</span><h1>🌱 Consejos para reducir desperdicios</h1></div>
+      </div>
+      <div class="consejos-grid">
+        <article class="consejo"><span>📅</span><h3>Revisá las fechas</h3><p>Consultá regularmente los vencimientos y organizá los alimentos para recordar cuáles necesitan atención primero.</p></article>
+        <article class="consejo"><span>🧊</span><h3>Almacená correctamente</h3><p>Guardá cada alimento según las indicaciones de conservación de su envase.</p></article>
+        <article class="consejo"><span>📝</span><h3>Planificá tus compras</h3><p>Antes de comprar, revisá qué productos ya tenés para evitar adquirir cantidades innecesarias.</p></article>
+        <article class="consejo"><span>🍽️</span><h3>Aprovechá lo que tenés</h3><p>Buscá recetas que utilicen los ingredientes disponibles en tu cocina.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>🥑 FridgeFeast</strong>
+    <p>Una forma más inteligente de organizar tus alimentos.</p>
+    <small>Proyecto escolar · 2026</small>
+  </footer>
+</body>
+</html>
